@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlixHub — Discover your next favourite movie</title>
+  <meta name="description" content="Content-based movie and TV show recommendations.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#" id="home-link">FLIX<span>HUB</span></a>
+    <nav aria-label="Main">
+      <a href="#discover">Discover</a>
+      <a href="#recent" id="nav-recent">Recently added</a>
+      <a href="#about">How it works</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="discover">
+      <h1>Discover Your Next Favourite Movie</h1>
+      <p>Pick a movie or TV show you liked. FlixHub finds titles with a similar story, cast and genre.</p>
+      <form id="search-form" role="search" autocomplete="off">
+        <div class="combo">
+          <input id="search" type="search" maxlength="200" placeholder="Search a movie or TV show…"
+                 aria-label="Search a movie or TV show" role="combobox" aria-expanded="false"
+                 aria-controls="suggestions" aria-autocomplete="list">
+          <ul id="suggestions" role="listbox" hidden></ul>
+        </div>
+        <button type="submit" class="btn">Recommend</button>
+      </form>
+      <div class="controls">
+        <label>Results per section
+          <select id="limit"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select>
+        </label>
+        <label>Minimum similarity <output id="score-out">0.01</output>
+          <input id="min-score" type="range" min="0" max="0.6" step="0.01" value="0.01">
+        </label>
+      </div>
+    </section>
+
+    <div id="status" aria-live="polite"></div>
+
+    <section id="results" hidden>
+      <div id="selected"></div>
+      <h2>Recommended Movies</h2>
+      <div class="grid" id="movies"></div>
+      <h2>Recommended TV Shows</h2>
+      <div class="grid" id="tv-shows"></div>
+    </section>
+
+    <section id="recent">
+      <h2>Recently added to the catalogue</h2>
+      <p class="muted">Newest by the date in our dataset snapshot. This is not a popularity or trending chart.</p>
+      <h3>Movies</h3>
+      <div class="grid" id="recent-movies"></div>
+      <h3>TV Shows</h3>
+      <div class="grid" id="recent-tv"></div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>How it works</h2>
+      <p>Each title's genres, director, cast, country, rating and description become a TF-IDF vector. Recommendations are the titles whose vectors point in the most similar direction (cosine similarity). A score of 1 means identical; scores between 0.05 and 0.3 are typical for good matches.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>FlixHub is an independent project and is not affiliated with Netflix. Catalogue data comes from a static Netflix titles dataset.</p>
+    <p id="tmdb-credit" hidden>This product uses the TMDB API but is not endorsed or certified by TMDB. Posters from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>.</p>
+  </footer>
+
+  <dialog id="details" aria-labelledby="details-title"></dialog>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

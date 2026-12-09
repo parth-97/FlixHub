@@ -1,0 +1,7 @@
+# Source title | Title you expect to be recommended. Edit freely; titles must exist in the dataset.
+Squid Game | Alice in Borderland
+Alice in Borderland | Squid Game
+Stranger Things | The Umbrella Academy
+Narcos | Narcos: Mexico
+Chappie | District 9
+Naruto | Naruto Shippuden : Blood Prison

@@ -1,0 +1,3 @@
+-r requirements.txt
+# Heavy (installs PyTorch). Only needed to build embeddings, never to serve.
+sentence-transformers>=3.0

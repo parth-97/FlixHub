@@ -1,0 +1,13 @@
+{
+  "created_at": "2026-12-04T05:07:32+00:00",
+  "source_rows": 8807,
+  "rows": 8803,
+  "features": 58109,
+  "nonzeros": 241925,
+  "sklearn_version": "1.9.1",
+  "sha256": {
+    "movie_data.csv": "17db505ea2ba296bc9f5faaa0a959dbd1e4d8c0ba1c4aeb81edfcd6e3171185a",
+    "tfidf_matrix.npz": "950550a1d4cb66f249008f4eecb291ad8bde49011923cac2f020572cc2cb346d",
+    "tfidf_vectorizer.pkl": "3da6808d4fd4e98458153c654161c9431d3513a859ee2198125ba144dbe7af58"
+  }
+}
